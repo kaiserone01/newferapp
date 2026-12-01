@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Newfer — Calculadora de Rentabilidad Inmobiliaria
 
-## Getting Started
+App web (Next.js) que compara de forma instantánea dos estrategias de explotación para una misma propiedad:
 
-First, run the development server:
+- **Renta larga (tradicional):** alquiler por períodos anuales; flujos estables y menor carga operativa.
+- **Renta corta (vacacional):** alquiler por noches (Airbnb/Booking); mayor facturación potencial, mayores costos operativos.
+
+A partir del precio de compra y los supuestos de ingresos y egresos, deduce secuencialmente la inversión total inicial, el OpEx anual, la reserva de CapEx y calcula el **NOI** y la **rentabilidad neta anual** de cada estrategia, con reporte exportable a PDF.
+
+## Stack
+
+- Next.js 16 (App Router) + React 19 + TypeScript
+- Tailwind CSS 4
+- Arquitectura por capas: `nucleo` (lógica de negocio pura), `adaptadores`, `app` (rutas) y `pdf` (reportes)
+- Zod (validación), Recharts (gráficas), @react-pdf/renderer (reporte PDF)
+- Vitest (pruebas del núcleo)
+- SQLite (better-sqlite3) + geoip-lite para el panel de visitas (`/visitas`)
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm test         # pruebas del núcleo (vitest)
+npm run build    # compilación de producción
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Despliegue
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Incluye `Dockerfile` y `docker-compose.yml`; desplegado en Easypanel (proceso en `docs/despliegue-easypanel.md`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Documentación
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `docs/manual-usuario.md` — funcionamiento de la calculadora y conceptos financieros aplicados.
